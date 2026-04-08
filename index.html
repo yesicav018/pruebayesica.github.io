@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puppy Paradise - Futuro Cercano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Orbitron:wght@400;900&display=swap');
+        
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-purple: #bc13fe;
+            --deep-dark: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--deep-dark);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-cyber {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Fondo Animado Aurora */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 30%, #1a0b2e 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, #0b1a2e 0%, transparent 50%);
+            filter: blur(80px);
+        }
+
+        /* Efecto de Vidrio Futurista */
+        .cyber-glass {
+            background: rgba(15, 15, 25, 0.6);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(0, 242, 255, 0.1);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .cyber-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 242, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .cyber-card:hover::before {
+            left: 100%;
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.2);
+        }
+
+        /* Botones Neón */
+        .btn-neon {
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .btn-neon:hover {
+            background: var(--neon-blue);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .floating-ai {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 380px;
+            max-width: calc(100vw - 60px);
+            height: 550px;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            border-radius: 24px;
+            border: 1px solid rgba(188, 19, 254, 0.3);
+        }
+
+        .floating-ai.active {
+            display: flex;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--neon-blue);
+            top: 0;
+            left: 0;
+            box-shadow: 0 0 15px var(--neon-blue);
+            animation: scan 3s linear infinite;
+            display: none;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--neon-purple); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="aurora-bg"></div>
+
+    <!-- Navegación Futurista -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-6">
+        <div class="container mx-auto flex justify-between items-center cyber-glass px-8 py-4 rounded-full border-b-0">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-tr from-cyan-500 to-purple-600 rounded-lg flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.5)]">
+                    <i class="fas fa-microchip text-white"></i>
+                </div>
+                <span class="font-cyber text-xl tracking-tighter">PUPPY<span class="text-cyan-400">2099</span></span>
+            </div>
+            
+            <div class="hidden md:flex space-x-10 text-xs font-bold uppercase tracking-[0.2em]">
+                <a href="#" class="hover:text-cyan-400 transition">Sincronizar</a>
+                <a href="#catalogo" class="hover:text-cyan-400 transition">Archivos Caninos</a>
+                <button onclick="toggleAI()" class="text-purple-400 flex items-center gap-2">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
+                    </span>
+                    Nexo IA
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero: Entrada Dimensional -->
+    <section class="min-h-screen flex items-center pt-20 px-6">
+        <div class="container mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-3 px-4 py-2 bg-cyan-500/10 rounded-full border border-cyan-500/30 text-cyan-400 text-xs font-bold uppercase tracking-widest">
+                    <i class="fas fa-shield-virus"></i> Genética Verificada por Blockchain
+                </div>
+                <h2 class="text-6xl md:text-8xl font-black leading-none tracking-tight">
+                    ADOPTA EL <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">FUTURO</span>
+                </h2>
+                <p class="text-lg text-slate-400 max-w-lg leading-relaxed font-light">
+                    Sincroniza con el compañero canino perfecto mediante nuestro algoritmo de compatibilidad neuronal. Cachorros con trazabilidad completa y salud optimizada.
+                </p>
+                <div class="flex flex-wrap gap-6">
+                    <button class="btn-neon px-10 py-5 rounded-sm">Iniciar Protocolo</button>
+                    <button onclick="toggleAI()" class="flex items-center gap-4 text-sm font-bold border-b border-purple-500/50 pb-1 hover:text-purple-400 transition">
+                        Consultar Oráculo IA <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative group">
+                <div class="absolute -inset-10 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full blur-[100px] opacity-20 group-hover:opacity-40 transition"></div>
+                <div class="relative cyber-glass p-2 rounded-[40px]">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=800" alt="Cachorro Futurista" class="rounded-[36px] w-full h-[600px] object-cover grayscale-[0.2] group-hover:grayscale-0 transition duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Datos -->
+    <section id="catalogo" class="py-32 relative">
+        <div class="container mx-auto px-6">
+            <div class="mb-20">
+                <h3 class="text-4xl font-bold mb-4 font-cyber">Unidades Disponibles</h3>
+                <div class="h-1 w-20 bg-cyan-500"></div>
+            </div>
+
+            <div id="puppy-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Generado por JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Nexus IA -->
+    <div id="ai-chat-window" class="floating-ai cyber-glass">
+        <div class="p-6 border-b border-purple-500/20 flex justify-between items-center bg-purple-500/10">
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-brain text-white"></i>
+                    </div>
+                    <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-black"></div>
+                </div>
+                <div>
+                    <h4 class="font-cyber text-sm tracking-wider">GEMINI-CORE</h4>
+                    <span class="text-[10px] uppercase text-purple-400 font-bold">Nexo de Inteligencia</span>
+                </div>
+            </div>
+            <button onclick="toggleAI()" class="text-slate-500 hover:text-white"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div id="chat-box" class="flex-grow overflow-y-auto p-6 space-y-4 custom-scrollbar">
+            <div class="bg-white/5 p-4 rounded-2xl rounded-tl-none text-sm border border-white/10 leading-relaxed">
+                <span class="text-purple-400 font-bold">[SISTEMA]</span>: Conexión establecida. Describa los parámetros de su entorno para optimizar la recomendación de unidad canina.
+            </div>
+        </div>
+
+        <div class="p-6 bg-black/40">
+            <div class="relative flex items-center">
+                <input id="chat-input" type="text" placeholder="Transmitir mensaje..." class="w-full bg-white/5 border border-white/10 rounded-full px-6 py-4 text-sm focus:border-cyan-500 outline-none transition">
+                <button onclick="askGemini()" class="absolute right-4 text-cyan-500">
+                    <i class="fas fa-bolt-lightning"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Acciones Rápidas -->
+    <div class="fixed bottom-8 left-8 z-[1001] flex flex-col gap-4">
+        <a href="https://wa.me/1234567890" class="w-12 h-12 flex items-center justify-center bg-green-500 rounded-full text-black shadow-[0_0_20px_rgba(34,197,94,0.4)]">
+            <i class="fab fa-whatsapp text-xl"></i>
+        </a>
+    </div>
+
+    <script>
+        const apiKey = "";
+        const puppies = [
+            { id: 1, nombre: "UNIT-01", raza: "Golden Retriever", edad: "0.2 Años", precio: "850 CRD", imagen: "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&q=80&w=400", meta: "Alta Empatía" },
+            { id: 2, nombre: "UNIT-02", raza: "French Bulldog", edad: "0.3 Años", precio: "1200 CRD", imagen: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=400", meta: "Modo Urbano" },
+            { id: 3, nombre: "UNIT-03", raza: "Beagle", edad: "0.25 Años", precio: "700 CRD", imagen: "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&q=80&w=400", meta: "Sensor de Rastreo" },
+            { id: 4, nombre: "UNIT-04", raza: "Pomerania", edad: "0.2 Años", precio: "1500 CRD", imagen: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&q=80&w=400", meta: "Núcleo Compacto" }
+        ];
+
+        function toggleAI() {
+            document.getElementById('ai-chat-window').classList.toggle('active');
+        }
+
+        async function callGemini(prompt, systemInstruction = "") {
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            systemInstruction: { parts: [{ text: systemInstruction }] }
+                        })
+                    });
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || "ERROR_NULL_RESP";
+                } catch (e) {
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function analyzePuppy(id, btn) {
+            const card = btn.closest('.cyber-card');
+            const scanLine = card.querySelector('.scan-line');
+            const infoDiv = document.getElementById(`analysis-${id}`);
+            
+            scanLine.style.display = 'block';
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fas fa-sync animate-spin"></i>`;
+            
+            const puppy = puppies.find(p => p.id === id);
+            const res = await callGemini(`Analiza el temperamento de un ${puppy.raza}. Sé breve (10 palabras máx) y usa terminología tecnológica o futurista.`, "Eres un analista genético de perros en el año 2099.");
+            
+            setTimeout(() => {
+                scanLine.style.display = 'none';
+                infoDiv.innerHTML = `<p class="text-[10px] text-cyan-400 font-bold mt-3 animate-pulse uppercase tracking-widest"><i class="fas fa-dna mr-2"></i>Status: ${res}</p>`;
+                btn.disabled = false;
+                btn.innerHTML = `Analizar ADN`;
+            }, 2000);
+        }
+
+        async function askGemini() {
+            const input = document.getElementById('chat-input');
+            const chatBox = document.getElementById('chat-box');
+            const val = input.value.trim();
+            if(!val) return;
+
+            chatBox.innerHTML += `<div class="bg-cyan-500 text-black p-4 rounded-2xl rounded-tr-none self-end ml-auto text-sm font-bold shadow-[0_0_15px_rgba(6,182,212,0.3)]">${val}</div>`;
+            input.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            const loaderId = "loader-" + Date.now();
+            chatBox.innerHTML += `<div id="${loaderId}" class="bg-white/5 p-4 rounded-2xl rounded-tl-none self-start text-sm border border-white/10 animate-pulse">Sincronizando con la red neuronal...</div>`;
+
+            const ans = await callGemini(val, "Eres GEMINI-CORE, la IA de Puppy 2099. Habla de forma futurista, usa términos como 'Sincronización', 'Unidad Canina', 'Algoritmo'. Sé útil y eficiente.");
+            document.getElementById(loaderId).innerHTML = `<span class="text-cyan-400 font-bold">[NEXO]</span>: ${ans}`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function render() {
+            const grid = document.getElementById('puppy-grid');
+            grid.innerHTML = puppies.map((p, idx) => `
+                <div class="cyber-card cyber-glass rounded-[24px] p-5 group">
+                    <div class="scan-line"></div>
+                    <div class="relative rounded-xl overflow-hidden mb-6 h-56">
+                        <img src="${p.imagen}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"></div>
+                        <div class="absolute top-3 left-3 px-3 py-1 bg-black/50 backdrop-blur-md rounded border border-cyan-500/30 text-[10px] text-cyan-400 font-bold uppercase">
+                            ${p.meta}
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-cyber text-lg tracking-wide">${p.nombre}</h4>
+                                <p class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">${p.raza}</p>
+                            </div>
+                            <span class="text-cyan-400 font-black text-sm">${p.precio}</span>
+                        </div>
+
+                        <div id="analysis-${p.id}" class="min-h-[1.5rem]"></div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-4">
+                            <button onclick="analyzePuppy(${p.id}, this)" class="bg-white/5 border border-white/10 text-[10px] py-3 uppercase font-bold hover:bg-cyan-500 hover:text-black transition">
+                                Analizar ADN
+                            </button>
+                            <a href="https://wa.me/1234567890" target="_blank" class="bg-purple-600/20 border border-purple-500/40 text-purple-400 text-[10px] py-3 text-center uppercase font-bold hover:bg-purple-600 hover:text-white transition">
+                                Enlace Wapp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.onload = render;
+    </script>
+</body>
+</html>
